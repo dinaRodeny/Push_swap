@@ -12,6 +12,20 @@
 
 #include "push_swap.h"
 
+void	print_stack(t_stack_node *stack)
+{
+	int	i;
+
+	i = 1;
+	while (stack)
+	{
+		ft_printf("Node %d: %d (index %d)\n", i, stack->value,
+			stack->index);
+		stack = stack->next;
+		i++;
+	}
+}
+
 int	append_node(t_stack_node **stack, int value)
 {
 	t_stack_node	*new;

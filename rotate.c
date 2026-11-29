@@ -12,23 +12,23 @@
 
 #include "push_swap.h"
 
-static int  rotate(t_stack_node **stack)
+static int	rotate(t_stack_node **stack)
 {
-  t_stack_node  *first;
-  t_stack_node  *last;
+	t_stack_node	*first;
+	t_stack_node	*last;
 
-  if (!stack || !*stack || !(*stack)->next) //empty or with just 1 element, doesn´t work
+	if (!stack || !*stack || !(*stack)->next)
 		return (0);
-  first = *stack;
-  last = *stack; //finding the last node of the list
-  while (last->next != NULL)
-      last = last->next;
-  *stack = first->next; //second node becomes the head
-  (*stack)->prev = NULL;
-  last->next = first; //first becomes last
-  first->prev = last;
-  first->next = NULL;
-  return (1);
+	first = *stack;
+	last = *stack;
+	while (last->next)
+		last = last->next;
+	*stack = first->next;
+	(*stack)->prev = NULL;
+	last->next = first;
+	first->prev = last;
+	first->next = NULL;
+	return (1);
 }
 
 void	ra(t_stack_node **a, t_bench *bench)
@@ -50,7 +50,6 @@ void	rb(t_stack_node **b, t_bench *bench)
 			bench->rb += 1;
 	}
 }
-
 
 void	rr(t_stack_node **a, t_stack_node **b, t_bench *bench)
 {

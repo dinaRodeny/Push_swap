@@ -12,23 +12,23 @@
 
 #include "push_swap.h"
 
-static int  rev_rotate(t_stack_node **stack)
+static int	rev_rotate(t_stack_node **stack)
 {
-	t_stack_node  *tail;
-  	t_stack_node  *old_head;
+	t_stack_node	*tail;
+	t_stack_node	*old_head;
 
-  	if (!stack || !*stack || !(*stack)->next) //empty or with just 1 element, doesn´t work
+	if (!stack || !*stack || !(*stack)->next)
 		return (0);
-  	old_head = *stack;
-  	tail = *stack; //finding the last node once
-  	while (tail->next != NULL)
-    	tail = tail->next;
-	tail->prev->next = NULL; //disconnect the last node from the penultimate
-	tail->next = old_head; //put the last node to the head
+	old_head = *stack;
+	tail = *stack;
+	while (tail->next)
+		tail = tail->next;
+	tail->prev->next = NULL;
+	tail->next = old_head;
 	old_head->prev = tail;
 	tail->prev = NULL;
-	*stack = tail; //update the head
-	  return (1);
+	*stack = tail;
+	return (1);
 }
 
 void	rra(t_stack_node **a, t_bench *bench)

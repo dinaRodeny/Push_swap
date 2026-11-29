@@ -25,10 +25,15 @@ SRC = algo_adaptive.c \
 	create_stack.c \
 	disorder.c \
 	errorhandling.c \
+	less_nodes.c \
 	main.c \
+	parse_values.c \
 	push.c \
+	radix_sort.c \
 	rev_rotate.c \
 	rotate.c \
+	simple_sort.c \
+	sort_utils.c \
 	sorting.c \
 	stack_utils.c \
 	swap.c

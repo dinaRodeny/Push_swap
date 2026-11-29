@@ -33,27 +33,27 @@ static int	swap(t_stack_node **stack)
 	return (1);
 }
 
-void sa(t_stack_node **a, t_bench *bench)
+void	sa(t_stack_node **a, t_bench *bench)
 {
 	if (swap(a))
 	{
-		write(1,"sa\n",3);
+		write(1, "sa\n", 3);
 		if (bench)
 			bench->sa += 1;
 	}
 }
 
-void sb(t_stack_node **b, t_bench *bench)
+void	sb(t_stack_node **b, t_bench *bench)
 {
 	if (swap(b))
 	{
-		write(1,"sb\n",3);
+		write(1, "sb\n", 3);
 		if (bench)
 			bench->sb += 1;
 	}
 }
 
-void ss(t_stack_node **a, t_stack_node **b, t_bench *bench)
+void	ss(t_stack_node **a, t_stack_node **b, t_bench *bench)
 {
 	int	did_a;
 	int	did_b;
@@ -62,7 +62,7 @@ void ss(t_stack_node **a, t_stack_node **b, t_bench *bench)
 	did_b = swap(b);
 	if (did_a || did_b)
 	{
-		write(1,"ss\n",3);
+		write(1, "ss\n", 3);
 		if (bench)
 			bench->ss += 1;
 	}

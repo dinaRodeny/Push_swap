@@ -12,28 +12,12 @@
 
 #include "push_swap.h"
 
-void	print_stack(t_stack_node *stack)
+static int	is_push_swap_flag(const char *arg)
 {
-	int	i;
-
-	i = 1;
-	while (stack)
-	{
-		ft_printf("Node %d: %d (index %d)\n", i, stack->value,
-			stack->index);
-		stack = stack->next;
-		i++;
-	}
-}
-
-static void	free_values(char **values)
-{
-	int	i;
-
-	i = 0;
-	while (values && values[i])
-		free(values[i++]);
-	free(values);
+	return (ft_strncmp(arg, "--bench", 8) == 0
+		|| ft_strncmp(arg, "--simple", 9) == 0
+		|| ft_strncmp(arg, "--medium", 9) == 0
+		|| ft_strncmp(arg, "--complex", 10) == 0);
 }
 
 t_stack_node	*create_node(int value)
@@ -51,24 +35,8 @@ t_stack_node	*create_node(int value)
 	return (node);
 }
 
-static int	append_values(t_stack_node **stack, char **values)
-{
-	int	j;
-	int	value;
-
-	j = 0;
-	while (values[j])
-	{
-		if (!parse_number(values[j], &value) || !append_node(stack, value))
-			return (0);
-		j++;
-	}
-	return (1);
-}
-
 int	stack_init(t_stack_node **stack, int argc, char **argv)
 {
-	char	**values;
 	int		i;
 
 	if (!stack || !argv || argc < 2)
@@ -76,23 +44,13 @@ int	stack_init(t_stack_node **stack, int argc, char **argv)
 	i = 1;
 	while (i < argc)
 	{
-		if (ft_strncmp(argv[i], "--bench", 8) == 0)
+		if (is_push_swap_flag(argv[i]))
 		{
 			i++;
-			continue;
+			continue ;
 		}
-		values = ft_split(argv[i], ' ');
-		if (!values || !values[0])
-		{
-			free_values(values);
+		if (!append_argument(stack, argv[i]))
 			return (0);
-		}
-		if (!append_values(stack, values))
-		{
-			free_values(values);
-			return (0);
-		}
-		free_values(values);
 		i++;
 	}
 	if (is_duplicate_number(*stack))

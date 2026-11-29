@@ -12,7 +12,7 @@
 
 #include "push_swap.h"
 
-void	error_exit(t_stack_node **stack_a, t_stack_node  **stack_b)
+void	error_exit(t_stack_node **stack_a, t_stack_node **stack_b)
 {
 	if (stack_a != NULL)
 		free_stack_nodes(stack_a);
@@ -20,6 +20,20 @@ void	error_exit(t_stack_node **stack_a, t_stack_node  **stack_b)
 		free_stack_nodes(stack_b);
 	write(2, "Error\n", 6);
 	exit(1);
+}
+
+static int	get_sign(const char **str)
+{
+	int	sign;
+
+	sign = 1;
+	if (**str == '+' || **str == '-')
+	{
+		if (**str == '-')
+			sign = -1;
+		(*str)++;
+	}
+	return (sign);
 }
 
 int	parse_number(const char *str, int *number)
@@ -30,13 +44,7 @@ int	parse_number(const char *str, int *number)
 	int		sign;
 
 	value = 0;
-	sign = 1;
-	if (*str == '+' || *str == '-')
-	{
-		if (*str == '-')
-			sign = -1;
-		str++;
-	}
+	sign = get_sign(&str);
 	if (!*str)
 		return (0);
 	limit = INT_MAX;

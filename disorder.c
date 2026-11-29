@@ -26,11 +26,11 @@ double	calc_disorder_pct(t_stack_node *stack)
 	return ((inversions / total_pairs) * 100.0);
 }
 
-int index_disorder(t_stack_node *stack)
+int	index_disorder(t_stack_node *stack)
 {
 	t_stack_node	*current;
 	t_stack_node	*other;
-	int 			disorder;
+	int				disorder;
 
 	current = stack;
 	disorder = 0;
