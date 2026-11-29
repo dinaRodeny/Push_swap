@@ -6,7 +6,7 @@
 /*   By: user <user@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/17 21:55:07 by user              #+#    #+#             */
-/*   Updated: 2026/11/21 16:09:20 by user             ###   ########.fr       */
+/*   Updated: 2026/11/29 12:44:39 by erde-leo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,8 +19,8 @@
 # include <stdarg.h>
 # include <unistd.h>
 # include <limits.h>
-# include "libs/libft.h"
-# include "libs/ft_printf.h"
+# include "libft/libft.h"
+# include "printf/ft_printf.h"
 
 typedef struct s_stack_node
 {
