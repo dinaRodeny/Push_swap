@@ -125,7 +125,6 @@ void	free_values(char **values);
 void	assign_ranks(t_stack_node *stack);
 
 
-
 int	    sort_is_sorted(t_stack_node *stack);
 int     get_stack_size(t_stack_node *st);
 int	    detect_sort_mode(int argc, char **argv, t_sort_mode *mode);
@@ -160,22 +159,44 @@ void	rrb(t_stack_node **b, t_bench *bench);
 void	rrr(t_stack_node **a, t_stack_node **b, t_bench *bench);
 ```
 
+## Execution Modes & Strategy Dispatch
+`main` parses optional flags (**--simple, --medium, --complex, --adaptive, and --bench**), initializes Stack A, and delegates execution to run_sort:
+
+**Explicit mode flags:** *--simple* invokes *simple_sort*, *--medium* invokes *chunk_sort*, and *--complex* invokes *radix_sort* directly.
+
+**Adaptive mode (default):** Invokes *algo_adaptive*, which returns early for empty/single-element stacks or already-sorted input (index_disorder == 0), uses *sort_up_to_five* for *N <= 5*, *chunk_sort* for *5 < N <= 100*, and *radix_sort* for *N > 100*.
+
 ## Algorithms & Technical Justification
 
-Because `push_swap` evaluates efficiency across vastly different input sizes, and because benchmark thresholds scale non-linearly relying on a single sorting algorithm leads to suboptimal instruction counts on either very small or very large datasets. 
+Because `push_swap` evaluates efficiency across vastly different input sizes, and because benchmark thresholds scale non-linearly, relying on a single sorting algorithm leads to suboptimal instruction counts on either very small or very large datasets.
 
-To achieve optimal performance across all test cases, we implemented an adaptive multi-tier sorting strategy based on input size ($N$):
+To achieve strong performance across all test cases, *algo_adaptive* dispatches based on input size ($N$)—after returning early if $N < 2$ or if the stack is already sorted (index_disorder == 0)—while keeping a dedicated **Simple selection** algorithm (simple_sort) alongside the **Medium** and **Complex** strategies required by the subject:
 
-1. *Simple Strategy* (N <= 5): **Selection Sort (with Hardcoded Micro-Optimizations)**
-How it works: For 2 or 3 elements, direct conditional checks sort Stack A in at most 2 operations. For 4 or 5 elements, our Selection Sort variant locates the minimum element(s) in Stack A, rotates them to the top via the shortest path (ra vs. rra), pushes them to Stack B (pb), sorts the remaining 3 elements in Stack A, and pushes the minimums back (pa).
-Justification: Although Selection Sort has an O(n²) time complexity, asymptotic complexity is irrelevant for N <= 5. Selection Sort is deterministic, requires zero auxiliary metadata, and guarantees well under 12 operations for 5 numbers (beating the strict 42 benchmark).
+**Small-Stack Fast Path** (N <= 5 in *algo_adaptive*): *Direct Small-Stack Sorting & Minimum Extraction* (**sort_up_to_five**)
+* How it works: For size == 2, **sort_two** swaps the top two elements with sa if needed. For size == 3, **sort_three** brings the largest value to the bottom via ra or rra and uses sa if the top two remain out of order. For 4 or 5 elements, it brings the minimum of the remaining elements to the top of Stack A and pushes it to Stack B (pb) until 3 elements remain, sorts those 3 with sort_three, and pushes the elements back (pa).
+* Justification: For *N <= 5*, asymptotic complexity is negligible, and combining direct cases with minimum extraction keeps instruction counts low and deterministic—well within the 12-operation limit for 5 numbers.
 
-2. *Medium Strategy* (5 < N <= 100): **Chunk Sort (Range / Butterfly Partitioning)** 
-How it works: Before sorting, input values are normalized into their sorted indices (0 to N - 1). The index range is divided into equal-sized intervals ("chunks"). We iterate through Stack A, pushing elements belonging to the active chunk to Stack B (pb). Elements in the lower half of a chunk are rotated to the bottom of Stack B (rb), naturally creating a rough hourglass or "butterfly" distribution. Once Stack A is empty, elements are pushed back from Stack B to Stack A (pa) in descending order by always rotating the current maximum to the top via the shortest path.
-Justification: Pure O(n²) algorithms exceed the 700-operation benchmark for 100 numbers, while non-comparative algorithms like Radix Sort struggle to consistently beat 700 moves at N = 100 due to fixed bitwise passes. Chunk Sort bridges this gap with an effective complexity of O(n \sqrt{n}). Pre-sorting values into structured ranges in Stack B drastically reduces the search and rotation distance during the final reconstruction phase, consistently achieving ~550–650 operations for 100 integers.
+1. **Simple Strategy**: *Selection / Minimum Extraction (simple_sort)*
+* How it works: Iterates over the active elements in Stack A, brings the minimum value to the top (*bring_min_to_top*), pushes it to Stack B (pb), and finally pushes all elements back to Stack A (pa).
+* Justification: Runs in *$O(n^2)$* time. While too slow in movement count for large stacks, it provides a clean, straightforward reference implementation of selection-based sorting on two stacks.
 
-3. *Complex Strategy* (N > 100): **Radix Sort (LSD Binary)**
-How it works: Using the normalized positive indices (0 to N - 1), we implement a Least Significant Digit (LSD) binary Radix Sort. For each bit position from the least significant bit ($0$) up to the highest bit required to represent $N - 1$, we inspect the top of Stack A: if the current bit is 0, the element is pushed to Stack B (pb); if the bit is 1, it is rotated to the bottom of Stack A (ra). After scanning all $N$ elements for that bit, everything in Stack B is pushed back to Stack A (pa), preserving relative order before moving to the next bit.Justification: For large datasets ($N = 500$), comparative algorithms that repeatedly search for minimums or maximums incur heavy rotation penalties. Binary Radix Sort operates in $O(n \log_2 n)$ time and completely eliminates element-to-element comparisons and reverse-rotation lookups. For $N = 500$, it requires exactly $\lceil \log_2(500) \rceil = 9$ bitwise passes, resulting in a predictable, worst-case-proof operation count of ~5,500–6,700 moves—comfortably clearing the 42 evaluation thresholds without edge-case degradation.
+2. **Medium Strategy** (*5 < N <= 100* in *algo_adaptive*): *Chunk Sort (Range / Butterfly Partitioning)*
+* How it works: Input values are normalized to sorted indices (*0 to N - 1*) and split into index ranges (*"chunks"*). Elements in the active chunk are pushed to Stack B (pb), rotating lower-half elements to the bottom of Stack B (rb) to form a structured distribution. Once Stack A is empty, elements are returned to Stack A (pa) in descending order by rotating each current maximum to the top via the shortest path.
+* Justification: Pure *$O(n^2)$* approaches exceed the 700-operation target at *$N = 100$*, whereas fixed bitwise passes can be less competitive than range-based partitioning at this scale. *Chunk Sort* balances rotation cost and lookup distance, consistently achieving around 550–650 operations for 100 integers.
+
+3. **Complex Strategy** (*N > 100* in *algo_adaptive*): *Radix Sort (LSD Binary)*
+* How it works: Operates on normalized indices (*0 to N - 1*) using Least Significant Digit (LSD) binary passes from bit 0 up to the highest bit needed for *N - 1*. In each pass, elements with a 0 bit are pushed to Stack B (pb) and elements with a 1 bit are rotated in Stack A (ra), followed by pushing everything back from Stack B (pa).
+* Justification: For *$N = 500$*, repeated minimum/maximum searches incur heavy rotation overhead. Binary *Radix Sort* runs in *$O(n \log_2 n)$* time without element comparisons, requiring *$\lceil \log_2(500) \rceil = 9$* bit passes and staying comfortably within the 5,500-operation benchmark (around ~5,000 moves in your tests).
+
+## Contributions and Team roles
+
+This project was developed collaboratively by **delroudi** and **erde-leo**:
+
+* ***delroudi***: Implemented the Makefile, core sorting algorithms, stack and node structures, and main.
+
+* ***erde-leo***: Implemented stack operations/moves, disorder calculation, algo_adaptive, the benchmark feature, and the README.
+
+* ***Shared work***: Co-designed *push_swap.h* and *error handling*. Both contributors also ran tests and ensured code compliance with the Norminette.
 
 ## Resources & AI Usage
 ### References and Documentation
