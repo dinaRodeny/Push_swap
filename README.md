@@ -79,39 +79,85 @@ typedef struct s_stack_node
 {
     int value;
     int index;
-    struct s_stack_node * next;
-    struct s_stack_node * prev;
-}t_stack_node;
+    int rank;
+    struct s_stack_node *next;
+    struct s_stack_node *prev;
+}   t_stack_node;
 
 t_stack_node	*create_node(int value);
 ```
 
 ## Prototypes
 ```c
-t_stack_node	*create_node(int value);
+t_stack_node    *create_node(int value);
+t_sort_mode     get_mode(const char *arg);
 
-void add_node_back(t_stack_node **stack, int value);
+double  calc_disorder_pct(t_stack_node *stack);
 
-int	get_stack_size(t_stack_node *st);
+void    add_node_back(t_stack_node **stack, int value);
+void	algo_adaptive(t_stack_node **a, t_stack_node **b, t_bench *bench);
+void	sort_two(t_stack_node **a, t_bench *bench);
+void	sort_three(t_stack_node **a, t_bench *bench);
+void	sort_up_to_five(t_stack_node **a, t_stack_node **b, t_bench *bench);
+void	bring_min_to_top(t_stack_node **a, int size, t_bench *bench);
+void	simple_sort(t_stack_node **a, t_stack_node **b, t_bench *bench);
+void	push_chunks(t_stack_node **a, t_stack_node **b, int chunk_size,
+		t_bench *bench);
+void	rotate_b_to_rank(t_stack_node **b, int rank, int stack_size,
+		t_bench *bench);
+void	push_back_sorted(t_stack_node **a, t_stack_node **b, int size,
+		t_bench *bench);
+void	chunk_sort(t_stack_node **a, t_stack_node **b, t_bench *bench);
+void	radix_pass(t_stack_node **a, t_stack_node **b, t_bench *bench,
+		int bit);
+void	radix_sort(t_stack_node **a, t_stack_node **b, t_bench *bench);
+void	init_bench(t_bench *bench);
+void	detect_bench_flag(int argc, char **argv, t_bench *bench);
+void	print_disorder_stderr(double disorder);
+void	print_single_op(const char *name, int count);
+void	print_ops_breakdown_stderr(t_bench *bench);
+void	print_bench(t_bench *bench, const char *strategy, const char *complex);
+void	error_exit(t_stack_node **stack_a, t_stack_node **stack_b);
+void	run_sort(t_stack_node **a, t_stack_node **b, t_bench *bench,
+		t_sort_mode mode);
+void	print_stats(t_bench *bench, t_sort_mode mode, int size);
+void	free_values(char **values);
+void	assign_ranks(t_stack_node *stack);
+
+
+
+int	    sort_is_sorted(t_stack_node *stack);
+int     get_stack_size(t_stack_node *st);
+int	    detect_sort_mode(int argc, char **argv, t_sort_mode *mode);
+int     is_push_swap_flag(const char *arg);
+int     stack_init(t_stack_node **stack, int argc, char **argv);
+int     index_disorder(t_stack_node *stack);
+int     get_sign(const char **str);
+int     parse_number(const char *str, int *number);
+int     is_duplicate_number(t_stack_node *stack);
+int     main(int argc, char **argv);
+int     append_values(t_stack_node **stack, char **values);
+int     append_argument(t_stack_node **stack, char *input);
+int     find_min_pos(t_stack_node *stack);
 
 static int	swap(t_stack_node **stack);
-void sa(t_stack_node **a);
-void sb(t_stack_node **b);
-void ss(t_stack_node **a, t_stack_node **b);
+void	sa(t_stack_node **a, t_bench *bench);
+void	sb(t_stack_node **b, t_bench *bench);
+void	ss(t_stack_node **a, t_stack_node **b, t_bench *bench);
 
 static int  push(t_stack_node **dst, t_stack_node **src);
-void pa(t_stack_node **a, t_stack_node **b);
-void pb(t_stack_node **b, t_stack_node **a);
+void	pa(t_stack_node **a, t_stack_node **b, t_bench *bench);
+void	pb(t_stack_node **b, t_stack_node **a, t_bench *bench);
 
 static int  rotate(t_stack_node **stack);
-void  ra(t_stack_node **a);
-void  rb(t_stack_node **b);
-void  rr(t_stack_node **a, t_stack_node **b);
+void	ra(t_stack_node **a, t_bench *bench);
+void	rb(t_stack_node **b, t_bench *bench);
+void	rr(t_stack_node **a, t_stack_node **b, t_bench *bench);
 
 static int  rev_rotate(t_stack_node **stack);
-void  rra(t_stack_node **a);
-void  rrb(t_stack_node **b);
-void  rrr(t_stack_node **a, t_stack_node **b);
+void    rra(t_stack_node **a, t_bench *bench);
+void	rrb(t_stack_node **b, t_bench *bench);
+void	rrr(t_stack_node **a, t_stack_node **b, t_bench *bench);
 ```
 
 ## Algorithms & Technical Justification
