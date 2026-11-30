@@ -85,7 +85,31 @@ typedef struct s_stack_node
     struct s_stack_node *prev;
 }   t_stack_node;
 
-t_stack_node	*create_node(int value);
+typedef struct s_bench
+{
+	int		enabled;
+	double	disorder;
+	int		total_ops;
+	int		sa;
+	int		sb;
+	int		ss;
+	int		pa;
+	int		pb;
+	int		ra;
+	int		rb;
+	int		rr;
+	int		rra;
+	int		rrb;
+	int		rrr;
+}	t_bench;
+
+typedef enum e_sort_mode
+{
+	SORT_ADAPTIVE,
+	SORT_SIMPLE,
+	SORT_MEDIUM,
+	SORT_COMPLEX
+}	t_sort_mode;
 ```
 
 ## Prototypes
@@ -140,21 +164,21 @@ int     append_values(t_stack_node **stack, char **values);
 int     append_argument(t_stack_node **stack, char *input);
 int     find_min_pos(t_stack_node *stack);
 
-static int	swap(t_stack_node **stack);
+int     swap(t_stack_node **stack);
 void	sa(t_stack_node **a, t_bench *bench);
 void	sb(t_stack_node **b, t_bench *bench);
 void	ss(t_stack_node **a, t_stack_node **b, t_bench *bench);
 
-static int  push(t_stack_node **dst, t_stack_node **src);
+int     push(t_stack_node **dst, t_stack_node **src);
 void	pa(t_stack_node **a, t_stack_node **b, t_bench *bench);
 void	pb(t_stack_node **b, t_stack_node **a, t_bench *bench);
 
-static int  rotate(t_stack_node **stack);
+int     rotate(t_stack_node **stack);
 void	ra(t_stack_node **a, t_bench *bench);
 void	rb(t_stack_node **b, t_bench *bench);
 void	rr(t_stack_node **a, t_stack_node **b, t_bench *bench);
 
-static int  rev_rotate(t_stack_node **stack);
+int     rev_rotate(t_stack_node **stack);
 void    rra(t_stack_node **a, t_bench *bench);
 void	rrb(t_stack_node **b, t_bench *bench);
 void	rrr(t_stack_node **a, t_stack_node **b, t_bench *bench);
