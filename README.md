@@ -69,9 +69,10 @@ The project is written in C and relies exclusively on standard libraries allowed
 * `#include <stddef.h>`
 * `#include <stdint.h>`
 * `#include <stdlib.h>`
-* `#include <stdio.h>`
-* `#include <stdarg.h>`
 * `#include <unistd.h>`
+* `#include <limits.h>`
+* `#include "libft/libft.h"`
+* `#include "printf/ft_printf.h"`
 
 # Structure
 ``` C

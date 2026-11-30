@@ -15,8 +15,6 @@
 # include <stddef.h>
 # include <stdint.h>
 # include <stdlib.h>
-# include <stdio.h>
-# include <stdarg.h>
 # include <unistd.h>
 # include <limits.h>
 # include "libft/libft.h"
@@ -62,12 +60,16 @@ int				append_node(t_stack_node **stack, int value);
 int				append_argument(t_stack_node **stack, char *input);
 int				stack_init(t_stack_node **stack, int argc, char **argv);
 int				get_stack_size(t_stack_node *stack);
-int				parse_number(const char *str, int *number);
-int				index_disorder(t_stack_node *stack);
-int				sort_is_sorted(t_stack_node *stack);
 void			assign_ranks(t_stack_node *stack);
 int				is_duplicate_number(t_stack_node *stack);
+int				index_disorder(t_stack_node *stack);
+int				sort_is_sorted(t_stack_node *stack);
 void			print_stack(t_stack_node *stack);
+
+int				parse_number(const char *str, int *number);
+int				detect_sort_mode(int argc, char **argv, t_sort_mode *mode);
+void			detect_bench_flag(int argc, char **argv, t_bench *bench);
+
 void			sa(t_stack_node **a, t_bench *bench);
 void			sb(t_stack_node **b, t_bench *bench);
 void			ss(t_stack_node **a, t_stack_node **b, t_bench *bench);
@@ -79,8 +81,7 @@ void			rb(t_stack_node **b, t_bench *bench);
 void			rrb(t_stack_node **b, t_bench *bench);
 void			rr(t_stack_node **a, t_stack_node **b, t_bench *bench);
 void			rrr(t_stack_node **a, t_stack_node **b, t_bench *bench);
-void			error_exit(t_stack_node **a, t_stack_node **b);
-void			free_stack_nodes(t_stack_node **stack);
+
 void			sort_up_to_five(t_stack_node **a, t_stack_node **b,
 					t_bench *bench);
 void			bring_min_to_top(t_stack_node **a, int size, t_bench *bench);
@@ -91,10 +92,13 @@ void			algo_adaptive(t_stack_node **a, t_stack_node **b,
 void			chunk_sort(t_stack_node **a, t_stack_node **b, t_bench *bench);
 void			radix_sort(t_stack_node **a, t_stack_node **b,
 					t_bench *bench);
+
+void			init_bench(t_bench *bench);
 double			calc_disorder_pct(t_stack_node *stack);
 void			print_bench(t_bench *bench, const char *strategy,
 					const char *complex);
-void			init_bench(t_bench *bench);
-void			detect_bench_flag(int argc, char **argv, t_bench *bench);
-int				detect_sort_mode(int argc, char **argv, t_sort_mode *mode);
+
+void			error_exit(t_stack_node **stack_a, t_stack_node **stack_b);
+void			free_stack_nodes(t_stack_node **stack);
+
 #endif
