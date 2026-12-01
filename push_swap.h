@@ -70,6 +70,7 @@ int				parse_number(const char *str, int *number);
 int				detect_sort_mode(int argc, char **argv, t_sort_mode *mode);
 void			detect_bench_flag(int argc, char **argv, t_bench *bench);
 
+int				stack_swap(t_stack_node **stack);
 void			sa(t_stack_node **a, t_bench *bench);
 void			sb(t_stack_node **b, t_bench *bench);
 void			ss(t_stack_node **a, t_stack_node **b, t_bench *bench);

@@ -12,7 +12,7 @@
 
 #include "push_swap.h"
 
-static int	swap(t_stack_node **stack)
+int	stack_swap(t_stack_node **stack)
 {
 	t_stack_node	*first;
 	t_stack_node	*second;
@@ -35,7 +35,7 @@ static int	swap(t_stack_node **stack)
 
 void	sa(t_stack_node **a, t_bench *bench)
 {
-	if (swap(a))
+	if (stack_swap(a))
 	{
 		write(1, "sa\n", 3);
 		if (bench)
@@ -45,7 +45,7 @@ void	sa(t_stack_node **a, t_bench *bench)
 
 void	sb(t_stack_node **b, t_bench *bench)
 {
-	if (swap(b))
+	if (stack_swap(b))
 	{
 		write(1, "sb\n", 3);
 		if (bench)
@@ -58,7 +58,7 @@ void	ss(t_stack_node **a, t_stack_node **b, t_bench *bench)
 	int	did_a;
 	int	did_b;
 
-	did_a = swap(a);
+	did_a = stack_swap(a);
 	did_b = swap(b);
 	if (did_a || did_b)
 	{
