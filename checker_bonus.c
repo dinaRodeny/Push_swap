@@ -35,7 +35,7 @@ int	main(int argc, char **argv)
 		return (0);
 	a = NULL;
 	b = NULL;
-	if (!stack_init(&a, argc, argv) || is_duplicate_number(a))
+	if (!stack_init(&a, argc, argv))
 		free_both_and_error(&a, &b, NULL);
 	read_and_run(&a, &b);
 	if (is_sorted_ascending(a) && b == NULL)
