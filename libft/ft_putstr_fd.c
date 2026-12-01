@@ -1,24 +1,35 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   ft_putstr_fd.c                                    :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/10/05 23:52:23 by username         #+#    #+#              */
-/*   Updated: 2026/10/13 15:19:42 by username        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   ft_putstr_fd.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: erde-leo <erde-leo@student.42malaga.c      +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/06 13:14:55 by erde-leo          #+#    #+#             */
+/*   Updated: 2026/10/17 17:33:39 by erde-leo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #include "libft.h"
 
 void	ft_putstr_fd(char *s, int fd)
 {
+	size_t	len;
+
 	if (!s)
 		return ;
-	while (*s)
-	{
-		write(fd, s, 1);
-		s++;
-	}
+	len = ft_strlen(s);
+	write(fd, s, len);
 }
+
+/*Outputs an entire null-terminated string to a specified file descriptor 
+by calculating its length and writing it directly.*/
+
+/*#include <stdio.h>
+#include <unistd.h>*/
+
+/*int   main(void)
+{
+    ft_putstr_fd("Hola Malaga", 1);
+    ft_putchar_fd('\n', 1);
+    return (0);
+}*/

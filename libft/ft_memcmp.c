@@ -1,31 +1,53 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   ft_memcmp.c                                       :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/09/24 18:15:33 by username         #+#    #+#              */
-/*   Updated: 2026/10/13 15:19:24 by username        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   ft_memcmp.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: erde-leo <erde-leo@student.42malaga.c      +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/09/29 14:15:31 by erde-leo          #+#    #+#             */
+/*   Updated: 2026/10/17 17:28:30 by erde-leo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #include "libft.h"
 
 int	ft_memcmp(const void *s1, const void *s2, size_t n)
 {
-	unsigned char	*p1;
-	unsigned char	*p2;
-	size_t			index;
+	const unsigned char	*ptr1;
+	const unsigned char	*ptr2;
 
-	p1 = (unsigned char *) s1;
-	p2 = (unsigned char *) s2;
-	index = 0;
-	while (index < n)
+	ptr1 = s1;
+	ptr2 = s2;
+	while (n > 0)
 	{
-		if (p1[index] != p2[index])
-			return (p1[index] - p2[index]);
-		index++;
+		if (*ptr1 != *ptr2)
+		{
+			return (*ptr1 - *ptr2);
+		}
+		ptr1 ++;
+		ptr2 ++;
+		n --;
 	}
 	return (0);
 }
+
+/*compares the first n bytes of the memory areas s1 and s2*/
+
+/*#include <string.h>
+#include <stdio.h>*/
+
+/*int	main(void)
+{
+	char s1[] = "Hola";
+	char s2[] = "Holb";
+	char s3[] = "Hola";
+	int	resultado;
+	
+	resultado = ft_memcmp(s1, s2, 5);
+	printf ("El resultado de la comparación es: %d\n", resultado);
+
+	resultado = ft_memcmp(s1, s3, 5);
+	printf ("El resultado de la comparación es: %d\n", resultado);
+
+	return (0);
+}*/

@@ -3,47 +3,54 @@
 /*                                                        :::      ::::::::   */
 /*   ft_atoi.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: delroudi <delroudi@student.42.fr>          +#+  +:+       +#+        */
+/*   By: erde-leo <erde-leo@student.42malaga.c      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/10/13 15:25:28 by username          #+#    #+#             */
-/*   Updated: 2026/11/16 17:09:55 by delroudi         ###   ########.fr       */
+/*   Created: 2026/10/02 09:38:52 by erde-leo          #+#    #+#             */
+/*   Updated: 2026/10/17 17:54:03 by erde-leo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
-
 #include "libft.h"
-#include <limits.h>
 
-int	ft_atoi(const char *str)
+int	ft_atoi(const char *nptr)
 {
-	int		sign;
-	int		result;
-	size_t	i;
+	int	numero;
+	int	signo;
+	int	i;
 
-	sign = 1;
-	result = 0;
 	i = 0;
-	while (str[i] == ' ' || str[i] == '\n' || str[i] == '\t'
-		|| str[i] == '\r' || str[i] == '\v' || str[i] == '\f')
+	signo = 1;
+	numero = 0;
+	while (nptr[i] != '\0' && (nptr[i] == ' '
+			|| (nptr[i] >= 9 && nptr[i] <= 13)))
 		i++;
-	if (str[i] == '-' || str[i] == '+')
+	if (nptr[i] != '\0' && nptr[i] == '-')
 	{
-		if (str[i] == '-')
-			sign = -1;
+		signo = signo * -1;
 		i++;
 	}
-	while (str[i] >= '0' && str[i] <= '9')
+	else if (nptr[i] == '+')
+		i++;
+	while (nptr[i] != '\0' && (nptr[i] >= '0' && nptr[i] <= '9'))
 	{
-		if (result > INT_MAX / 10
-			|| (result == INT_MAX / 10 && str[i] - '0' > INT_MAX % 10))
-		{
-			if (sign == 1)
-				return (INT_MAX);
-			return (INT_MIN);
-		}
-		result = result * 10 + (str[i] - '0');
+		numero = (numero * 10) + (nptr[i] - '0');
 		i++;
 	}
-	return (result * sign);
+	return (numero * signo);
 }
 
+/*Converts the initial portion of the string pointed to by nptr to int. But
+it doesn´t detect errors like strtol*/
+
+/*#include <stdlib.h>
+#include <stdio.h>*/
+
+/*int	main(void)
+{
+	char	*cadena;
+	int		numero;
+
+	cadena = "456";
+	numero = atoi(cadena);
+	printf("El número es: %d\n", numero);
+	return (0);
+}*/

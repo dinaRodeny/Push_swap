@@ -1,32 +1,49 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   ft_memcpy.c                                       :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/09/24 18:15:33 by username         #+#    #+#              */
-/*   Updated: 2026/10/13 15:19:26 by username        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   ft_memcpy.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: erde-leo <erde-leo@student.42malaga.c      +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/09/29 15:23:14 by erde-leo          #+#    #+#             */
+/*   Updated: 2026/10/17 17:29:09 by erde-leo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #include "libft.h"
 
 void	*ft_memcpy(void *dest, const void *src, size_t n)
 {
-	unsigned char	*d;
-	unsigned char	*s;
-	size_t			index;
+	unsigned char		*ptr1;
+	const unsigned char	*ptr2;
 
-	if (dest == NULL && src == NULL)
-		return (dest);
-	d = (unsigned char *) dest;
-	s = (unsigned char *) src;
-	index = 0;
-	while (index < n)
+	if (!dest && !src)
+		return (NULL);
+	ptr1 = dest;
+	ptr2 = src;
+	while (n > 0)
 	{
-		d[index] = s[index];
-		index++;
+		*ptr1 = *ptr2;
+		ptr1 ++;
+		ptr2 ++;
+		n --;
 	}
 	return (dest);
 }
+
+/*copies n bytes from memory area src to memory area dest*/
+
+/*#include <string.h>
+#include <stdio.h>*/
+
+/*int   main(void)
+{
+    char origen[] = "Hola, mundo de la programación!";
+    char destino[50];
+
+	ft_memcpy(destino, origen, strlen(origen) + 1);
+
+    printf ("Origen: %s\n", origen);
+    printf ("Destino: %s\n", destino);
+
+    return (0);
+}*/

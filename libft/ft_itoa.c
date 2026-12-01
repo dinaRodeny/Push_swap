@@ -1,28 +1,27 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   ft_itoa.c                                         :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/10/05 17:30:07 by username         #+#    #+#              */
-/*   Updated: 2026/10/13 15:18:57 by username        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   ft_itoa.c                                          :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: erde-leo <erde-leo@student.42malaga.c      +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/05 14:10:47 by erde-leo          #+#    #+#             */
+/*   Updated: 2026/10/17 17:19:17 by erde-leo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #include "libft.h"
 
-static int	ft_len(long n)
+static int	get_len(long n)
 {
 	int	len;
 
-	len = 1;
-	if (n < 0)
+	len = 0;
+	if (n <= 0)
 	{
-		n = -n;
 		len++;
+		n = -n;
 	}
-	while (n >= 10)
+	while (n > 0)
 	{
 		n /= 10;
 		len++;
@@ -30,36 +29,56 @@ static int	ft_len(long n)
 	return (len);
 }
 
-static void	ft_fill(char *str, long nb, int len, int neg)
-{
-	int	i;
-
-	i = len - 1;
-	while (i >= neg)
-	{
-		str[i] = (nb % 10) + '0';
-		nb /= 10;
-		i--;
-	}
-}
-
 char	*ft_itoa(int n)
 {
 	char	*str;
-	long	nb;
 	int		len;
+	long	nb;
 
-	len = ft_len(n);
 	nb = n;
-	str = malloc(sizeof(char) * (len + 1));
+	len = get_len(nb);
+	str = (char *)malloc((len + 1) * sizeof(char));
 	if (!str)
 		return (NULL);
 	str[len] = '\0';
-	if (n < 0)
+	if (nb == 0)
+		str[0] = '0';
+	if (nb < 0)
 	{
 		str[0] = '-';
 		nb = -nb;
 	}
-	ft_fill(str, nb, len, n < 0);
+	while (nb > 0)
+	{
+		str[--len] = (nb % 10) + '0';
+		nb /= 10;
+	}
 	return (str);
 }
+
+/*Allocates and returns a fresh string representing the integer received
+as an argument, handling signs and negative numbers.*/
+
+/*#include <stdlib.h>
+#include <stdio.h>
+#include <string.h>
+#include <limits.h>*/
+
+/*int	main(void)
+{
+	char	*str;
+
+	str = ft_itoa(INT_MIN);
+	printf("INT_MIN: %s\n", str);
+	free (str);
+	str = ft_itoa(0);
+	printf("ZERO: %s\n", str);
+	free (str);
+	str = ft_itoa(INT_MAX);
+	printf("INT_MAX: %s\n", str);
+	free (str);
+	str = ft_itoa(-42);
+	printf("NEGATIVE: %s\n", str);
+	free (str);
+	return (0);
+}*/

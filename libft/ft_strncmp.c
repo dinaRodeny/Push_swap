@@ -1,27 +1,47 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   ft_strncmp.c                                      :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/09/24 18:15:33 by username         #+#    #+#              */
-/*   Updated: 2026/10/13 15:20:07 by username        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   ft_strncmp.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: erde-leo <erde-leo@student.42malaga.c      +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/09/28 09:57:57 by erde-leo          #+#    #+#             */
+/*   Updated: 2026/10/17 17:47:42 by erde-leo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #include "libft.h"
 
 int	ft_strncmp(const char *s1, const char *s2, size_t n)
 {
-	size_t	index;
+	size_t	i;
 
-	index = 0;
-	while (index < n && (s1[index] != '\0' || s2[index] != '\0'))
+	if (n == 0)
+		return (0);
+	i = 0;
+	while (i < n && s1[i] != '\0' && s2[i] != '\0' && s1[i] == s2[i])
 	{
-		if ((unsigned char) s1[index] != (unsigned char) s2[index])
-			return ((unsigned char) s1[index] - (unsigned char) s2[index]);
-		index++;
+		i++;
 	}
-	return (0);
+	if (i == n)
+		return (0);
+	return ((unsigned char)s1[i] - (unsigned char)s2[i]);
 }
+
+/*Compares only the first n bytes of s1 and s2*/
+
+/*#include <string.h>
+#include <stdio.h>*/
+
+/*int	main(void)
+{
+	const char	*frase1 = "Hola mundo estoy en 42";
+	const char	*frase2 = "Hola mundo";
+	const char	*frase3 = "Adiós mundo";
+	const char	*frase4 = "Hol";
+	int			resultado;
+
+	resultado = ft_strncmp(frase1, frase2, 8);
+	printf("%d\n", resultado);
+	resultado = ft_strncmp(frase3, frase4, 1);
+	printf("%d\n", resultado);
+}*/

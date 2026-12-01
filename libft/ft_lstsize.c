@@ -1,53 +1,49 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   ft_lstsize.c                                      :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/10/11 15:35:27 by username         #+#    #+#              */
-/*   Updated: 2026/10/13 15:19:19 by username        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   ft_lstsize.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: erde-leo <erde-leo@student.42malaga.c      +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/08 13:43:36 by erde-leo          #+#    #+#             */
+/*   Updated: 2026/10/17 17:26:49 by erde-leo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #include "libft.h"
 
-int	ft_lstsize(t_list *lst)
+unsigned int	ft_lstsize(t_list *lst)
 {
-	int	count;
+	int	i_lst;
 
-	count = 0;
-	if (!lst)
-		return (0);
-	while (lst)
+	i_lst = 0;
+	while (lst != NULL)
 	{
-		count++;
+		i_lst++;
 		lst = lst->next;
 	}
-	return (count);
+	return (i_lst);
 }
 
-/*
-int	main(void)
+/*Counts the number of nodes in a linked list by iterating through it from the
+beginning to the end, and returns the total count as an integer*/
+
+/*#include <stdlib.h>
+#include <stdio.h>*/
+
+/*int	main(void)
 {
-t_list	*head;
-t_list	*node1;
-t_list	*node2;
-t_list	*node3;
-int		size;
+	t_list	*node1;
+	t_list	*node2;
+	t_list	*node3;
+	int		size;
 
-head = NULL;
-node1 = ft_lstnew("3");
-node2 = ft_lstnew("21");
-node3 = ft_lstnew("9882");
-ft_lstadd_front(&head, node3);
-ft_lstadd_front(&head, node2);
-ft_lstadd_front(&head, node1);
-size = ft_lstsize(head);
-printf("Size of the list: %d\n", size);
-free(node1);
-free(node2);
-free(node3);
-return (0);
-}
-*/
+	node1 = ft_lstnew("primer nodo");
+	node2 = ft_lstnew("segundo nodo");
+	node3 = ft_lstnew("tercer nodo");
+	node1->next = node2;
+	node2->next = node3;
+	node3->next = NULL;
+	size = ft_lstsize(node1);
+	printf("El tamaño de la lista es: %d\n", size);
+	return (0);
+}*/

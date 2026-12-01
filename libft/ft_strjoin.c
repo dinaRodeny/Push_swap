@@ -1,29 +1,63 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   ft_strjoin.c                                      :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/10/04 00:18:34 by username         #+#    #+#              */
-/*   Updated: 2026/10/13 15:19:54 by username        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   ft_strjoin.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: erde-leo <erde-leo@student.42malaga.c      +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/05 11:29:33 by erde-leo          #+#    #+#             */
+/*   Updated: 2026/10/17 17:37:30 by erde-leo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #include "libft.h"
 
-char	*ft_strjoin(const char *src, const char *dst)
+char	*ft_strjoin(char const *s1, char const *s2)
 {
-	size_t	total_len;
-	char	*cat;
+	char	*s3;
+	size_t	i;
+	size_t	j;
 
-	if (!src || !dst)
+	if (!s1 || !s2)
 		return (NULL);
-	total_len = ft_strlen(src) + ft_strlen(dst);
-	cat = malloc(total_len + 1);
-	if (!cat)
+	s3 = (char *)malloc((ft_strlen(s1) + ft_strlen(s2) + 1) * sizeof(char));
+	if (!s3)
 		return (NULL);
-	ft_strlcpy(cat, src, ft_strlen(src) + 1);
-	ft_strlcat(cat, dst, total_len + 1);
-	return (cat);
+	i = 0;
+	while (s1[i] != '\0')
+	{
+		s3[i] = s1[i];
+		i++;
+	}
+	j = 0;
+	while (s2[j] != '\0')
+	{
+		s3[i] = s2[j];
+		i++;
+		j++;
+	}
+	s3[i] = '\0';
+	return (s3);
 }
+
+/*Allocates and returns a new string, which is the result of the concatenation
+of two given strings.*/
+
+/*#include <string.h>
+#include <stdio.h>
+#include <stdlib.h>*/
+
+/*int	main(void)
+{
+	char	*res;
+
+	res = ft_strjoin("Hola", "42 Málaga!");
+	printf("Resultado: [%s]\n\n", res);
+	free(res);
+	res = ft_strjoin("", "42");
+	printf("Resultado: [%s]\n\n", res);
+	free(res);
+	res = ft_strjoin("Hola", "");
+	printf("Resultado: [%s]\n\n", res);
+	free (res);
+	return (0);
+}*/

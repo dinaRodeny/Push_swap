@@ -1,46 +1,50 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   ft_striteri.c                                     :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/10/05 21:10:48 by username         #+#    #+#              */
-/*   Updated: 2026/10/13 15:19:51 by username        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   ft_striteri.c                                      :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: erde-leo <erde-leo@student.42malaga.c      +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/05 15:49:29 by erde-leo          #+#    #+#             */
+/*   Updated: 2026/10/17 17:36:47 by erde-leo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #include "libft.h"
 
 void	ft_striteri(char *s, void (*f)(unsigned int, char *))
 {
-	unsigned int	i;
+	size_t	i;
 
 	if (!s || !f)
 		return ;
 	i = 0;
-	while (s[i])
+	while (s[i] != '\0')
 	{
 		f(i, &s[i]);
 		i++;
 	}
 }
 
-/*
-void	make_upper(unsigned int i, char *c)
-{
-(void)i;
-if (*c >= 'a' && *c <= 'z')
-*c = *c - 32;
-}
+/*Applies a specified function to each character of a string in place, passing
+both the character's index and a pointer to the character as arguments to the
+function.*/
 
-int	main(void)
-{
-char	str[] = "hello dondon";
+/*#include <stdio.h>
+#include <stdlib.h>*/
 
-printf("Before: %s\n", str);
-ft_striteri(str, make_upper);
-printf("After: %s\n", str);
-return (0);
-}
-*/
+/*void	toupper_index(unsigned int i, char *c)
+{
+	if (*c >= 'a' && *c <= 'z')
+		*c = *c - 32;
+}*/
+
+/*int	main(void)
+{
+	char	str;
+
+	str[] = "Hola 42 Málaga!";
+	printf("Antes de ft_striteri: %s\n", str);
+	ft_striteri(str, toupper_index);
+	printf("Después de ft_striteri: %s\n", str);
+	return (0);
+}*/

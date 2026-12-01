@@ -1,30 +1,15 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   ft_lstdelone.c                                    :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/10/10 19:16:23 by username         #+#    #+#              */
-/*   Updated: 2026/10/13 15:19:06 by username        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   ft_lstdelone.c                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: erde-leo <erde-leo@student.42malaga.c      +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/09 14:15:38 by erde-leo          #+#    #+#             */
+/*   Updated: 2026/10/17 17:22:48 by erde-leo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #include "libft.h"
-
-/*
-t_list	*ft_lstnew(void *content)
-{
-t_list	*new_node;
-
-new_node = malloc(sizeof(t_list) * 1);
-if (!new_node)
-return (NULL);
-new_node->content = content;
-new_node->next = NULL;
-return (new_node);
-}
-*/
 
 void	ft_lstdelone(t_list *lst, void (*del)(void *))
 {
@@ -32,19 +17,27 @@ void	ft_lstdelone(t_list *lst, void (*del)(void *))
 		return ;
 	del(lst->content);
 	free(lst);
+	return ;
 }
 
-/*
-int	main(void)
+/*Takes a single node as a parameter, frees its internal content using the
+function pointer del, and then frees the memory allocated for the node itself
+using free().*/
+
+/*#include <stdlib.h>
+#include <stdio.h>*/
+
+/*int	main(void)
 {
-t_list	*node;
+	t_list	*node;
+	char	*content;
 
-node = ft_lstnew("Hello, World!");
-if (!node)
-return (1);
-printf("Before deletion: %s\n", (char *)node->content);
-ft_lstdelone(node, free);
-printf("After deletion: %s\n", (char *)node->content);
-return (0);
-}
-*/
+	content = ft_strdup("Nodo para borrar");
+	node = ft_lstnew(content);
+	if (!node)
+		return (1);
+	printf("Nodo creado con éxito. Contenido: %s\n", (char *)node->content);
+	ft_lstdelone(node, free);
+	printf("Nodo y su contenido eliminados correctamente de la memoria.\n");
+	return (0);
+}*/

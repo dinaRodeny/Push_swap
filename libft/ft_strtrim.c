@@ -1,100 +1,51 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   ft_strtrim.c                                      :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/10/04 01:45:33 by username         #+#    #+#              */
-/*   Updated: 2026/10/13 15:20:13 by username        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   ft_strtrim.c                                       :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: erde-leo <erde-leo@student.42malaga.c      +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/05 11:54:36 by erde-leo          #+#    #+#             */
+/*   Updated: 2026/10/17 17:50:23 by erde-leo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #include "libft.h"
-
-/*
-char	*ft_strchr(const char *s, int c)
-{
-while (*s != '\0')
-{
-if (*s == (char)c)
-return ((char *)s);
-s++;
-}
-if ((char)c == '\0')
-return ((char *)s);
-return (NULL);
-}
-
-size_t	ft_strlen(const char *s)
-{
-size_t	len;
-
-len = 0;
-while (s[len] != '\0')
-len++;
-return (len);
-}
-
-size_t	ft_strlcpy(char *dst, const char *src, size_t size)
-{
-size_t	len;
-size_t	index;
-
-if (dst == NULL || src == NULL)
-return (0);
-len = ft_strlen(src);
-if (size == 0)
-return (len);
-index = 0;
-while (index + 1 < size && src[index] != '\0')
-{
-dst[index] = src[index];
-index++;
-}
-dst[index] = '\0';
-return (len);
-}
-*/
 
 char	*ft_strtrim(char const *s1, char const *set)
 {
 	size_t	start;
 	size_t	end;
-	char	*trim;
 
 	if (!s1 || !set)
 		return (NULL);
 	start = 0;
-	while (s1[start] && ft_strchr(set, s1[start]))
+	while (s1[start] != '\0' && ft_strchr(set, s1[start]))
 		start++;
 	end = ft_strlen(s1);
 	while (end > start && ft_strchr(set, s1[end - 1]))
 		end--;
-	trim = malloc(end - start + 1);
-	if (!trim)
-		return (NULL);
-	ft_strlcpy(trim, s1 + start, end - start + 1);
-	return (trim);
+	return (ft_substr(s1, start, end - start));
 }
 
-/*
-int	main(void)
-{
-char	*s1;
-char	*set;
-char	*trimmed;
+/*Allocates and returns a new string, which is the result of the concatenation
+of two given strings.*/
 
-s1 = "ababaaaMy name is Simonbbaaabab";
-set = "ab";
-trimmed = ft_strtrim(s1, set);
-if (trimmed)
+/*#include <string.h>
+#include <stdio.h>
+#include <stdlib.h>*/
+
+/*int	main(void)
 {
-printf("Trimmed string: '%s\n'", trimmed);
-free(trimmed);
-}
-else
-printf("Error trimming string.\n");
-return (0);
-}
-*/
+	char	*res;
+
+	res = ft_strtrim("   Hola 42!   ", "");
+	printf("Resultado: [%s]\n\n", res);
+	free(res);
+	res = ft_strtrim("...!!!Hola42!!!...", ".!");
+	printf("Resultado: [%s]\n\n", res);
+	free(res);
+	res = ft_strtrim("aaaaaaaaaaaa", "a");
+	printf("Resultado: [%s]\n\n", res);
+	free (res);
+	return (0);
+}*/

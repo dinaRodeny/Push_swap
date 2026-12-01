@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
-/*                                                       :::      ::::::::    */
-/*   ft_putendl_fd.c                                   :+:      :+:    :+:    */
-/*                                                   +:+ +:+         +:+      */
-/*   By: username <username@student.42tokyo.jp>    #+#  +:+       +#+         */
-/*                                               +#+#+#+#+#+   +#+            */
-/*   Created: 2026/10/05 23:58:11 by username         #+#    #+#              */
-/*   Updated: 2026/10/13 15:19:36 by username        ###   ########.fr        */
+/*                                                        :::      ::::::::   */
+/*   ft_putendl_fd.c                                    :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: erde-leo <erde-leo@student.42malaga.c      +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/10/06 14:20:10 by erde-leo          #+#    #+#             */
+/*   Updated: 2026/10/17 17:32:09 by erde-leo         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,12 +14,25 @@
 
 void	ft_putendl_fd(char *s, int fd)
 {
+	size_t	len;
+	char	c;
+
 	if (!s)
 		return ;
-	while (*s)
-	{
-		write(fd, s, 1);
-		s++;
-	}
-	write(fd, "\n", 1);
+	len = ft_strlen(s);
+	write(fd, s, len);
+	c = '\n';
+	write(fd, &c, 1);
 }
+
+/*Outputs a null-terminated string to a specified file descriptor, followed
+by a newline using write.*/
+
+/*#include <stdio.h>
+#include <unistd.h>*/
+
+/*int	main(void)
+{
+	ft_putendl_fd("Hola Malaga", 1);
+	return (0);
+}*/
