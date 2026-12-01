@@ -25,7 +25,7 @@ SRC = algo_adaptive.c \
 	complex_sort.c \
 	create_stack.c \
 	disorder.c \
-	errorhandling.c \
+	error_handling.c \
 	less_nodes.c \
 	main.c \
 	medium_sort.c \
