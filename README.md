@@ -51,7 +51,7 @@ The program outputs the sequence of instructions required to sort the numbers on
 ./push_swap --complex 5 4 3 2 1
 ```
 
-`--simple` uses selection sort, `--medium` uses chunk sort, and `--complex` uses radix sort. The optional `--bench` flag can be combined with any mode to print statistics to standard error. If no arguments are provided, the program returns immediately without output. Invalid arguments (non-integers, duplicates, or values exceeding INT_MIN/INT_MAX) display `Error` on standard error.
+`--simple` uses selection sort, `--medium` uses chunk sort, and `--complex` uses radix sort. The optional `--bench` flag can be combined with any mode to print statistics to standard error. If no arguments are provided, the program returns immediately without output. Invalid arguments (non-integers, duplicates, or values exceeding *INT_MIN/INT_MAX*) display `Error` on standard error.
 
 
 ### How to use it in your projects

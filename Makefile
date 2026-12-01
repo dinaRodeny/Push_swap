@@ -22,19 +22,19 @@ CFLAGS = -Wall -Wextra -Werror -I$(PROJECT_DIR) -I$(PROJECT_DIR)libft -I$(PROJEC
 SRC = algo_adaptive.c \
 	bench_setup.c \
 	benchmark.c \
+	complex_sort.c \
 	create_stack.c \
 	disorder.c \
 	errorhandling.c \
 	less_nodes.c \
 	main.c \
+	medium_sort.c \
 	parse_values.c \
 	push.c \
-	radix_sort.c \
 	rev_rotate.c \
 	rotate.c \
 	simple_sort.c \
 	sort_utils.c \
-	sorting.c \
 	stack_utils.c \
 	swap.c
 
