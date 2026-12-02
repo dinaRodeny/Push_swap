@@ -12,7 +12,7 @@
 
 #include "push_swap.h"
 
-static int	push(t_stack_node **dst, t_stack_node **src)
+int	stack_push(t_stack_node **dst, t_stack_node **src)
 {
 	t_stack_node	*node_to_push;
 
@@ -40,7 +40,7 @@ static int	push(t_stack_node **dst, t_stack_node **src)
 
 void	pa(t_stack_node **a, t_stack_node **b, t_bench *bench)
 {
-	if (push(a, b))
+	if (stack_push(a, b))
 	{
 		write(1, "pa\n", 3);
 		if (bench)
@@ -50,7 +50,7 @@ void	pa(t_stack_node **a, t_stack_node **b, t_bench *bench)
 
 void	pb(t_stack_node **b, t_stack_node **a, t_bench *bench)
 {
-	if (push(b, a))
+	if (stack_push(b, a))
 	{
 		write(1, "pb\n", 3);
 		if (bench)

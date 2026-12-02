@@ -74,8 +74,11 @@ int				stack_swap(t_stack_node **stack);
 void			sa(t_stack_node **a, t_bench *bench);
 void			sb(t_stack_node **b, t_bench *bench);
 void			ss(t_stack_node **a, t_stack_node **b, t_bench *bench);
+int				stack_push(t_stack_node **dst, t_stack_node **src);
 void			pa(t_stack_node **a, t_stack_node **b, t_bench *bench);
 void			pb(t_stack_node **b, t_stack_node **a, t_bench *bench);
+int				stack_rotate(t_stack_node **stack);
+int				stack_rev_rotate(t_stack_node **stack);
 void			ra(t_stack_node **a, t_bench *bench);
 void			rra(t_stack_node **a, t_bench *bench);
 void			rb(t_stack_node **b, t_bench *bench);
@@ -86,7 +89,7 @@ void			rrr(t_stack_node **a, t_stack_node **b, t_bench *bench);
 void			sort_up_to_five(t_stack_node **a, t_stack_node **b,
 					t_bench *bench);
 void			bring_min_to_top(t_stack_node **a, int size, t_bench *bench);
-void			simple_sort(t_stack_node **a, t_stack_node **b,
+void			selection_sort(t_stack_node **a, t_stack_node **b,
 					t_bench *bench);
 void			algo_adaptive(t_stack_node **a, t_stack_node **b,
 					t_bench *bench);

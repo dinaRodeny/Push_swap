@@ -31,10 +31,13 @@ The project is compiled using `make` via the provided `Makefile`, which compiles
 # Compile the push_swap executable
 make
 
+# Compile the checker bonus executable
+make bonus
+
 # Remove object files
 make clean
 
-# Remove object files and the executable
+# Remove object files and the executables
 make fclean
 
 # Recompile the project from scratch
@@ -53,6 +56,14 @@ The program outputs the sequence of instructions required to sort the numbers on
 
 `--simple` uses selection sort, `--medium` uses chunk sort, and `--complex` uses radix sort. The optional `--bench` flag can be combined with any mode to print statistics to standard error. If no arguments are provided, the program returns immediately without output. Invalid arguments (non-integers, duplicates, or values exceeding *INT_MIN/INT_MAX*) display `Error` on standard error.
 
+### Checker
+Compile the bonus binary with `make bonus`and pass instructions via standard input:
+
+```bash
+make bonus
+ARG="3 2 1 0"
+./push_swap $ARG | ./checker$ARG
+```
 
 ### How to use it in your projects
 
@@ -125,7 +136,7 @@ void	sort_two(t_stack_node **a, t_bench *bench);
 void	sort_three(t_stack_node **a, t_bench *bench);
 void	sort_up_to_five(t_stack_node **a, t_stack_node **b, t_bench *bench);
 void	bring_min_to_top(t_stack_node **a, int size, t_bench *bench);
-void	simple_sort(t_stack_node **a, t_stack_node **b, t_bench *bench);
+void	selection_sort(t_stack_node **a, t_stack_node **b, t_bench *bench);
 void	push_chunks(t_stack_node **a, t_stack_node **b, int chunk_size,
 		t_bench *bench);
 void	rotate_b_to_rank(t_stack_node **b, int rank, int stack_size,
@@ -185,43 +196,44 @@ void	rrr(t_stack_node **a, t_stack_node **b, t_bench *bench);
 ```
 
 ## Execution Modes & Strategy Dispatch
-`main` parses optional flags (**--simple, --medium, --complex, --adaptive, and --bench**), initializes Stack A, and delegates execution to run_sort:
+`main` parses optional flags (**--simple, --medium, --complex, --adaptive, and --bench**), initializes Stack A, and delegates execution to `run_sort`:
 
-**Explicit mode flags:** *--simple* invokes *simple_sort*, *--medium* invokes *chunk_sort*, and *--complex* invokes *radix_sort* directly.
-
-**Adaptive mode (default):** Invokes *algo_adaptive*, which returns early for empty/single-element stacks or already-sorted input (index_disorder == 0), uses *sort_up_to_five* for *N <= 5*, *chunk_sort* for *5 < N <= 100*, and *radix_sort* for *N > 100*.
+- **Explicit mode flags:** `--simple` invokes `selection_sort`, `--medium` invokes `chunk_sort`, and `--complex` invokes `radix_sort` directly.
+- **Adaptive mode (default):** Invokes `algo_adaptive`, which returns immediately if the stack has fewer than two elements or is already sorted (`index_disorder == 0`), uses `sort_up_to_five` for *$N \le 5$*, and for *$N > 5$* dispatches by disorder percentage (`calc_disorder_pct`, returned on a `0.0`–`100.0` scale, matching the subject's `0.2` and `0.5` thresholds): `< 20.0%` (`< 0.2`) uses `selection_sort`, `20.0%` to `< 50.0%` (`0.2` to `< 0.5`) uses `chunk_sort`, and `>= 50.0%` (`>= 0.5`) uses `radix_sort`.
 
 ## Algorithms & Technical Justification
 
-Because `push_swap` evaluates efficiency across vastly different input sizes, and because benchmark thresholds scale non-linearly, relying on a single sorting algorithm leads to suboptimal instruction counts on either very small or very large datasets.
+Because `push_swap` evaluates efficiency across different input sizes and disorder levels, relying on a single sorting approach is suboptimal in either small, nearly sorted, or heavily shuffled inputs.
 
-To achieve strong performance across all test cases, *algo_adaptive* dispatches based on input size ($N$)—after returning early if $N < 2$ or if the stack is already sorted (index_disorder == 0)—while keeping a dedicated **Simple selection** algorithm (simple_sort) alongside the **Medium** and **Complex** strategies required by the subject:
+After returning early for empty/single-element or already-sorted stacks, `algo_adaptive` handles small stacks (*$N \le 5$*) directly and then selects strategies for *$N > 5$* according to the disorder percentage (`calc_disorder_pct`), which measures inversion pairs out of *$\frac{N(N-1)}{2}$* total pairs:
 
-**Small-Stack Fast Path** (N <= 5 in *algo_adaptive*): *Direct Small-Stack Sorting & Minimum Extraction* (**sort_up_to_five**)
-* How it works: For size == 2, **sort_two** swaps the top two elements with sa if needed. For size == 3, **sort_three** brings the largest value to the bottom via ra or rra and uses sa if the top two remain out of order. For 4 or 5 elements, it brings the minimum of the remaining elements to the top of Stack A and pushes it to Stack B (pb) until 3 elements remain, sorts those 3 with sort_three, and pushes the elements back (pa).
-* Justification: For *N <= 5*, asymptotic complexity is negligible, and combining direct cases with minimum extraction keeps instruction counts low and deterministic—well within the 12-operation limit for 5 numbers.
+**Small-Stack Fast Path** (*$N \le 5$* in `algo_adaptive`): *Direct Small-Stack Sorting & Minimum Extraction* (`sort_up_to_five`)
+- **How it works:** For `size == 2`, `sort_two` swaps the top two elements with `sa` if needed. For `size == 3`, `sort_three` brings the largest element to the bottom (`ra` or `rra`) and uses `sa` if the top two remain out of order. For 4 or 5 elements, it brings the minimum of the remaining elements to the top of Stack A and pushes it to Stack B (`pb`) until 3 elements remain, sorts those 3 with `sort_three`, and pushes the elements back (`pa`).
+- **Justification:** Keeps move counts low and deterministic for tiny stacks (well within the 12-move reference for 5 numbers).
 
-1. **Simple Strategy**: *Selection / Minimum Extraction (simple_sort)*
-* How it works: Iterates over the active elements in Stack A, brings the minimum value to the top (*bring_min_to_top*), pushes it to Stack B (pb), and finally pushes all elements back to Stack A (pa).
-* Justification: Runs in *$O(n^2)$* time. While too slow in movement count for large stacks, it provides a clean, straightforward reference implementation of selection-based sorting on two stacks.
+1. **Low-Disorder / Simple Strategy** (`disorder < 20.0%` in `algo_adaptive`, or `--simple`): *Selection / Minimum Extraction* (`selection_sort`, defined in `simple_sort.c`)
+- **How it works:** Repeatedly brings the minimum element to the top of Stack A (`bring_min_to_top`), pushes it to Stack B (`pb`), and then pushes everything back (`pa`).
+- **Justification:** When disorder is below `20.0%` (`< 0.2`), the stack is already close to sorted order, so extracting the few out-of-place minimums avoids heavier partitioning or bit passes. As a general algorithm, selection runs in *$O(n^2)$* operations in the worst case.
 
-2. **Medium Strategy** (*5 < N <= 100* in *algo_adaptive*): *Chunk Sort (Range / Butterfly Partitioning)*
-* How it works: Input values are normalized to sorted indices (*0 to N - 1*) and split into index ranges (*"chunks"*). Elements in the active chunk are pushed to Stack B (pb), rotating lower-half elements to the bottom of Stack B (rb) to form a structured distribution. Once Stack A is empty, elements are returned to Stack A (pa) in descending order by rotating each current maximum to the top via the shortest path.
-* Justification: Pure *$O(n^2)$* approaches exceed the 700-operation target at *$N = 100$*, whereas fixed bitwise passes can be less competitive than range-based partitioning at this scale. *Chunk Sort* balances rotation cost and lookup distance, consistently achieving around 550–650 operations for 100 integers.
+2. **Medium-Disorder Strategy** (`20.0% <= disorder < 50.0%` in `algo_adaptive`, or `--medium`): *Chunk Sort* (`chunk_sort`, defined in `medium_sort.c`)
+- **How it works:** Assigns normalized ranks (`0` to `N - 1`), splits elements into range chunks, pushes active chunk elements to Stack B (`pb`) with rotation adjustments, and returns elements to Stack A (`pa`) in descending order by rotating each maximum via the shortest path.
+- **Justification:** Handles moderate disorder (`0.2` to `< 0.5`) with bounded rotation cost, scaling around *$O(n\sqrt{n})$* operations in the stack model.
 
-3. **Complex Strategy** (*N > 100* in *algo_adaptive*): *Radix Sort (LSD Binary)*
-* How it works: Operates on normalized indices (*0 to N - 1*) using Least Significant Digit (LSD) binary passes from bit 0 up to the highest bit needed for *N - 1*. In each pass, elements with a 0 bit are pushed to Stack B (pb) and elements with a 1 bit are rotated in Stack A (ra), followed by pushing everything back from Stack B (pa).
-* Justification: For *$N = 500$*, repeated minimum/maximum searches incur heavy rotation overhead. Binary *Radix Sort* runs in *$O(n \log_2 n)$* time without element comparisons, requiring *$\lceil \log_2(500) \rceil = 9$* bit passes and staying comfortably within the 5,500-operation benchmark (around ~5,000 moves in your tests).
+3. **High-Disorder Strategy** (`disorder >= 50.0%` in `algo_adaptive`, or `--complex`): *Radix Sort (LSD Binary)* (`radix_sort`, defined in `complex_sort.c`)
+- **How it works:** Operates on normalized ranks (`0` to `N - 1`) in binary passes from bit `0` up to the highest bit of `N - 1`. In each pass, elements with a `0` bit are pushed to Stack B (`pb`) and elements with a `1` bit are rotated in Stack A (`ra`), followed by pushing elements back from Stack B (`pa`).
+- **Justification:** For high disorder (`>= 50.0%`, or `>= 0.5`) and larger inputs, binary LSD radix passes provide predictable *$O(n \log_2 n)$* bit-level scaling without repeated full-stack minimum scans.
+
+**Space Complexity:** Across both stacks and helper structures, auxiliary space is *$O(n)$* for the doubly linked list nodes (`t_stack_node`) and rank/index metadata.
 
 ## Contributions and Team roles
 
 This project was developed collaboratively by **delroudi** and **erde-leo**:
 
-* ***delroudi***: Implemented the Makefile, core sorting algorithms, stack and node structures, and main.
+* ***delroudi***: Implemented the Makefile, core sorting algorithms, stack and node structures, and worked on the `get_next_line` integration for the bonus `checker`.
 
-* ***erde-leo***: Implemented stack operations/moves, disorder calculation, algo_adaptive, the benchmark feature, and the README.
+* ***erde-leo***: Implemented stack operations/moves, disorder calculation, `algo_adaptive`, the benchmark feature, `checker` structure/silent operations, and the `README`.
 
-* ***Shared work***: Co-designed *push_swap.h* and *error handling*. Both contributors also ran tests and ensured code compliance with the Norminette.
+* ***Shared work***: Co-designed main, *push_swap.h* and *error handling*. Both contributors also ran tests, verified memory/edge cases, end-to-end code and text review and ensured code compliance with the Norminette.
 
 ## Resources & AI Usage
 ### References and Documentation
@@ -237,6 +249,7 @@ This project was developed collaboratively by **delroudi** and **erde-leo**:
 AI was used as a complementary learning tool during the development of this project for:
 
 * **Conceptual Understanding:** Comparing the theoretical operation counts of Chunk Sort versus Binary Radix Sort across different input sizes (N = 100 and N = 500) and understanding bit wise manipulation for index-normalized Radix Sort.
+* **Bonus (`checker`) & Documentation:** Consulted to clarify specific doubts about the `checker` behavior, and `Makefile` structure.
 * **Algorithm Selection and Strategy:** Choosing the best sorting approach. AI can explain and compare different strategies (such as Radix Sort for simplicity and efficiency with large stacks, or Cost-Analysis / Chunk Sort algorithms for minimizing total operations).
 * **Edge Cases and test generation:** Generating randomized integer permutations and boundary test cases (e.g., INT_MAX, INT_MIN, duplicate inputs, and already-sorted arrays) to stress-test our parser and sorting routines.
 

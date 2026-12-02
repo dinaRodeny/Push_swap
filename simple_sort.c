@@ -55,7 +55,7 @@ void	bring_min_to_top(t_stack_node **a, int size, t_bench *bench)
 	}
 }
 
-void	simple_sort(t_stack_node **a, t_stack_node **b, t_bench *bench)
+void	selection_sort(t_stack_node **a, t_stack_node **b, t_bench *bench)
 {
 	int	size;
 

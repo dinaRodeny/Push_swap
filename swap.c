@@ -59,7 +59,7 @@ void	ss(t_stack_node **a, t_stack_node **b, t_bench *bench)
 	int	did_b;
 
 	did_a = stack_swap(a);
-	did_b = swap(b);
+	did_b = stack_swap(b);
 	if (did_a || did_b)
 	{
 		write(1, "ss\n", 3);
