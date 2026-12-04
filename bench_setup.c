@@ -35,19 +35,25 @@ void	init_bench(t_bench *bench)
 void	detect_bench_flag(int argc, char **argv, t_bench *bench)
 {
 	int	i;
+	int	count;
 
 	if (!argv || !bench)
 		return ;
 	i = 1;
+	count = 0;
 	while (i < argc)
 	{
 		if (ft_strncmp(argv[i], "--bench", 8) == 0)
 		{
+			count++;
+			if (count > 1)
+				return (0);
 			bench->enabled = 1;
-			return ;
+				
 		}
 		i++;
 	}
+	return (1);
 }
 
 static t_sort_mode	get_mode(const char *arg)

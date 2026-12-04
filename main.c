@@ -74,8 +74,10 @@ int	main(int argc, char **argv)
 	b = NULL;
 	init_bench(&bench);
 	detect_bench_flag(argc, argv, &bench);
-	if (!detect_sort_mode(argc, argv, &mode) || !stack_init(&a, argc, argv))
-		error_exit(&a, &b);
+	if (!detect_bench_flag(argc, argv, &bench)
+			 || !detect_sort_mode(argc, argv, &mode)
+			 || !stack_init(&a, argc, argv))
+			error_exit(&a, &b);
 	size = get_stack_size(a);
 	if (bench.enabled)
 		bench.disorder = calc_disorder_pct(a);

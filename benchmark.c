@@ -26,7 +26,7 @@ static void	print_disorder_stderr(double disorder)
 		whole += 1;
 		hundredths = 0;
 	}
-	ft_putstr_fd("Disorder: ", 2);
+	ft_putstr_fd("[bench] disorder: ", 2);
 	ft_putnbr_fd(whole, 2);
 	ft_putstr_fd(".", 2);
 	if (hundredths < 10)
@@ -35,29 +35,36 @@ static void	print_disorder_stderr(double disorder)
 	ft_putstr_fd("%\n", 2);
 }
 
-static void	print_single_op(const char *name, int count)
+static void	print_ops_row_one(t_bench *bench)
 {
-	ft_putstr_fd("  ", 2);
-	ft_putstr_fd((char *)name, 2);
-	ft_putstr_fd(": ", 2);
-	ft_putnbr_fd(count, 2);
+	ft_putstr_fd("[bench] sa: ", 2);
+	ft_putnbr_fd(bench->sa, 2);
+	ft_putstr_fd(" sb: ", 2);
+	ft_putnbr_fd(bench->sb, 2);
+	ft_putstr_fd(" ss: ", 2);
+	ft_putnbr_fd(bench->ss, 2);
+	ft_putstr_fd(" pa: ", 2);
+	ft_putnbr_fd(bench->pa, 2);
+	ft_putstr_fd(" pb: ", 2);
+	ft_putnbr_fd(bench->pb, 2);
 	ft_putstr_fd("\n", 2);
 }
 
-static void	print_ops_breakdown_stderr(t_bench *bench)
+static void	print_ops_row_two(t_bench *bench)
 {
-	ft_putstr_fd("Operations:\n", 2);
-	print_single_op("sa", bench->sa);
-	print_single_op("sb", bench->sb);
-	print_single_op("ss", bench->ss);
-	print_single_op("pa", bench->pa);
-	print_single_op("pb", bench->pb);
-	print_single_op("ra", bench->ra);
-	print_single_op("rb", bench->rb);
-	print_single_op("rr", bench->rr);
-	print_single_op("rra", bench->rra);
-	print_single_op("rrb", bench->rrb);
-	print_single_op("rrr", bench->rrr);
+	ft_putstr_fd("[bench] ra: ", 2);
+	ft_putnbr_fd(bench->ra, 2);
+	ft_putstr_fd(" rb: ", 2);
+	ft_putnbr_fd(bench->rb, 2);
+	ft_putstr_fd(" rr: ", 2);
+	ft_putnbr_fd(bench->rr, 2);
+	ft_putstr_fd(" rra: ", 2);
+	ft_putnbr_fd(bench->rra, 2);
+	ft_putstr_fd(" rrb: ", 2);
+	ft_putnbr_fd(bench->rrb, 2);
+	ft_putstr_fd(" rrr: ", 2);
+	ft_putnbr_fd(bench->rrr, 2);
+	ft_putstr_fd("\n", 2);
 }
 
 void	print_bench(t_bench *bench, const char *strategy, const char *complex)
@@ -70,15 +77,15 @@ void	print_bench(t_bench *bench, const char *strategy, const char *complex)
 		+ bench->pa + bench->pb
 		+ bench->ra + bench->rb + bench->rr
 		+ bench->rra + bench->rrb + bench->rrr;
-	ft_putstr_fd("=== BENCHMARK ===\n", 2);
-	ft_putstr_fd("strategy: ", 2);
-	ft_putstr_fd((char *)strategy, 2);
-	ft_putstr_fd(" (", 2);
-	ft_putstr_fd((char *)complex, 2);
-	ft_putstr_fd(")\n", 2);
 	print_disorder_stderr(bench->disorder);
-	ft_putstr_fd("total_ops: ", 2);
+	ft_putstr_fd("[bench] strategy: ", 2);
+	ft_putstr_fd((char *)strategy, 2);
+	ft_putstr_fd(" / ", 2);
+	ft_putstr_fd((char *)complex, 2);
+	ft_putstr_fd("\n", 2);
+	ft_putstr_fd("[bench] total_ops: ", 2);
 	ft_putnbr_fd(total, 2);
 	ft_putstr_fd("\n", 2);
-	print_ops_breakdown_stderr(bench);
+	print_ops_row_one(bench);
+	print_ops_row_two(bench);
 }
