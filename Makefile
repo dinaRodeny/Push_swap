@@ -18,7 +18,7 @@ PRINTF_DIR = $(PROJECT_DIR)printf/
 PRINTF = $(PRINTF_DIR)libftprintf.a
 
 CC = cc
-CFLAGS = -Wall -Wextra -Werror -I$(PROJECT_DIR) -I$(PROJECT_DIR)libft -I$(PROJECT_DIR)printf -I$(PROJECT_DIR)libs
+CFLAGS = -Wall -Wextra -Werror -I$(PROJECT_DIR) -I$(PROJECT_DIR)libft -I$(PROJECT_DIR)printf -I$(PROJECT_DIR)gnl
 
 SRC_COMMON = algo_adaptive.c \
 	bench_setup.c \
@@ -43,9 +43,13 @@ SRC = main.c $(SRC_COMMON)
 SRC_BONUS = checker_bonus.c \
 	checker_ops_bonus.c
 
+SRC_GNL = gnl/get_next_line.c \
+	gnl/get_next_line_utils.c
+
 OBJ_COMMON = $(addprefix $(PROJECT_DIR), $(SRC_COMMON:.c=.o))
 OBJ = $(addprefix $(PROJECT_DIR), $(SRC:.c=.o))
 OBJ_BONUS = $(addprefix $(PROJECT_DIR), $(SRC_BONUS:.c=.o))
+OBJ_GNL = $(addprefix $(PROJECT_DIR), $(SRC_GNL:.c=.o))
 
 TARGET = $(PROJECT_DIR)$(NAME)
 TARGET_BONUS = $(PROJECT_DIR)$(BONUS_NAME)
@@ -57,8 +61,8 @@ $(TARGET):	$(OBJ) $(LIBFT) $(PRINTF)
 
 bonus:	$(TARGET_BONUS)
 
-$(TARGET_BONUS):	$(OBJ_BONUS) $(OBJ_COMMON) $(LIBFT) $(PRINTF)
-	$(CC) $(CFLAGS) $(OBJ_BONUS) $(OBJ_COMMON) $(LIBFT) $(PRINTF) -o $@	
+$(TARGET_BONUS):	$(OBJ_BONUS) $(OBJ_GNL) $(OBJ_COMMON) $(LIBFT) $(PRINTF)
+	$(CC) $(CFLAGS) $(OBJ_BONUS) $(OBJ_GNL) $(OBJ_COMMON) $(LIBFT) $(PRINTF) -o $@	
 
 $(PROJECT_DIR)%.o:	$(PROJECT_DIR)%.c
 	$(CC) $(CFLAGS) -c $< -o $@
@@ -70,7 +74,7 @@ $(PRINTF):
 	$(MAKE) -C $(PRINTF_DIR)
 
 clean:
-	$(RM) $(OBJ) $(OBJ_BONUS)
+	$(RM) $(OBJ) $(OBJ_BONUS) $(OBJ_GNL)
 	$(MAKE) -C $(PROJECT_DIR)libft clean
 	$(MAKE) -C $(PRINTF_DIR) clean
 

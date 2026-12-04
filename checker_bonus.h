@@ -15,9 +15,7 @@
 
 # include "push_swap.h"
 # include "libft/libft.h"
-
-/* Si get_next_line está en otra carpeta o en libft, ajusta el include */
-char	*get_next_line(int fd);
+# include "gnl/get_next_line.h"
 
 int		is_sorted_ascending(t_stack_node *stack);
 int		exec_op_silent(char *line, t_stack_node **a, t_stack_node **b);
